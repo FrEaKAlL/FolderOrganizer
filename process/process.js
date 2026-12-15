@@ -30,7 +30,21 @@ const moveWithoutOverwrite = async (source, target) => {
     await fs.copyFile(source, target, constants.COPYFILE_EXCL)
   }
 
-  await fs.unlink(source)
+  try {
+    await fs.unlink(source)
+  } catch (error) {
+    // A locked source will be scanned again. Undo only this attempt's exclusive
+    // destination, and keep it if another process already removed the source.
+    if ([ 'EBUSY', 'EPERM', 'EACCES' ].includes(error.code)) {
+      try {
+        await fs.stat(source)
+        await fs.unlink(target)
+      } catch (cleanupError) {
+        logger.error(`Could not roll back ${ target }: ${ cleanupError.message }`)
+      }
+    }
+    throw error
+  }
 }
 
 const moveFile = async (file, destinationDirectory) => {
