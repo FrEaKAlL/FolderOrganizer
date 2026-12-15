@@ -62,4 +62,43 @@ describe('file organization process', () => {
     assert.strictEqual(await fs.readFile(path.join(directory, 'PDF', 'first.pdf'), 'utf8'), 'first')
     assert.strictEqual(await fs.readFile(path.join(directory, 'PDF', 'second.pdf'), 'utf8'), 'second')
   })
+
+  for (const method of [ 'link', 'copy' ]) {
+    test(`retries a locked source without accumulating duplicates via ${ method }`, async t => {
+      const source = path.join(directory, 'report.pdf')
+      const folder = path.join(directory, 'PDF')
+      await fs.mkdir(folder)
+      await fs.writeFile(path.join(folder, 'report.pdf'), 'existing')
+      await fs.writeFile(source, 'new')
+      await fs.writeFile(path.join(directory, 'other.docx'), 'other')
+
+      if (method === 'copy') {
+        t.mock.method(fs, 'link', async () => {
+          throw Object.assign(new Error('cross-device'), { code: 'EXDEV' })
+        })
+      }
+      const unlink = fs.unlink
+      const lock = t.mock.method(fs, 'unlink', async file => {
+        if (file === source) {
+          throw Object.assign(new Error('locked'), { code: 'EBUSY' })
+        }
+        return unlink(file)
+      })
+      const errors = t.mock.method(console, 'error', () => {})
+
+      for (let scan = 0; scan < 3; scan++) {
+        await executeProcess(configuration)
+        assert.deepEqual(await fs.readdir(folder), [ 'report.pdf' ])
+        assert.equal(await fs.readFile(source, 'utf8'), 'new')
+      }
+      assert.equal(errors.mock.callCount(), 3)
+      assert.equal(await fs.readFile(path.join(directory, 'Word', 'other.docx'), 'utf8'), 'other')
+
+      lock.mock.restore()
+      await executeProcess(configuration)
+      assert.deepEqual(await fs.readdir(directory), [ 'PDF', 'Word' ])
+      assert.equal(await fs.readFile(path.join(folder, 'report.pdf'), 'utf8'), 'existing')
+      assert.equal(await fs.readFile(path.join(folder, 'report (1).pdf'), 'utf8'), 'new')
+    })
+  }
 })
