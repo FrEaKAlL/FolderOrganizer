@@ -1,10 +1,10 @@
 {
     "init": {
         "titulo": "📁 FOLDER ORGANIZER",
-        "texto": "🗣️  select your language",
+        "texto": "🗣️  Select your language",
         "opciones": [
-            " Español",
-            "Ingles"
+            "Español",
+            { "name": "English", "value": "ingles" }
         ]
     }
 }
