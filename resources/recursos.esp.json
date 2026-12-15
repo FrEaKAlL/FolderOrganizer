@@ -8,16 +8,16 @@
                 "personalizada"
             ]
         },
-        "rutaInValida": "Ruta no valida",
+        "rutaInValida": "Ruta no válida",
         "extencionRequerida": "Extensión requerida",
-        "existeUnaConfiguracion": "Se a encontrado una configuracion cargada previamente 🔧",
-        "preguntaDeEjecucion": "Deseas continuar con la configuracion encontrada ❓",
+        "existeUnaConfiguracion": "Se ha encontrado una configuración guardada 🔧",
+        "preguntaDeEjecucion": "¿Deseas usar la configuración guardada ❓",
         "buscar": "buscando...",
         "descripcion": "Mueve los archivos en la carpeta padre por extensión",
-        "preguntaCrearServicio": "Deseas crear el servicio en este momento ❓",
-        "configuracionGuardada": "configuracion guardada!",
+        "preguntaCrearServicio": "¿Deseas crear el servicio en este momento ❓",
+        "configuracionGuardada": "¡Configuración guardada!",
         "iniciaGuardado": "guardando...",
-        "confirmacion": "Deseas continuar o cargar otra configuración ❓",
+        "confirmacion": "¿Deseas usar esta configuración ❓",
         "configDefecto": [
             "Ejecutables    [exe, msi]",
             "Excel          [csv, xlsx]",
@@ -33,10 +33,10 @@
             "Otros          [...]"
         ],
         "otros": "Otros",
-        "ejecutaProceso": "Quieres ejecutar el proceso en este momento ❓",
-        "preguntaAConfigurar": "La carpeta tiene",
-        "preguntaExtenciones": "Que extensiones utiliza sepáralas por ,",
-        "errorConfiguracion": "No se configuro ninguna carpeta y sus extensiones",
+        "ejecutaProceso": "¿Quieres ejecutar el proceso en este momento ❓",
+        "preguntaAConfigurar": "¿Deseas configurar la carpeta",
+        "preguntaExtenciones": "Introduce las extensiones separadas por comas",
+        "errorConfiguracion": "No se configuró ninguna carpeta con sus extensiones",
         "carpetasAConfigurar": [
             {
                 "texto": "Ejecutables", 
